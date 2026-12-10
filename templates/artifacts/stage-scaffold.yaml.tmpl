@@ -1,0 +1,15 @@
+name: {{.Name}}
+description: "{{default "Custom AILC stage" .Description}}"
+prompt_template: "stages/{{.Name}}.md.tmpl"
+output_file: "{{.Name}}.md"
+inputs:
+  include_repo_map: true
+  prior_stages: []
+  cache_kinds:
+    - decision
+cache:
+  enabled: true
+  use_git_sha: true
+  ttl: "24h"
+gate:
+  require_output: true

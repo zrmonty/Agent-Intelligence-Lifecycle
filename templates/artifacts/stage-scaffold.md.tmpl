@@ -1,0 +1,22 @@
+# Stage: {{.Name}}
+**Task:** {{.Task}}
+**Run ID:** {{.RunID}}
+
+## Objective
+{{default "Describe what the agent should accomplish in this stage." .Description}}
+
+{{if .RepoMap}}
+## Repository Map
+{{.RepoMap}}
+{{end}}
+
+{{if .PriorArtifacts}}
+## Prior Stage Artifacts
+{{range $name, $content := .PriorArtifacts}}
+### From `{{$name}}`
+{{$content}}
+{{end}}
+{{end}}
+
+## Output Format
+Write the stage output to `{{.OutputPath}}`.

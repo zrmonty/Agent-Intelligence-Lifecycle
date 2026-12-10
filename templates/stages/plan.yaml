@@ -1,0 +1,17 @@
+name: plan
+description: "Design a step-by-step implementation plan with file touchpoints and test strategy"
+prompt_template: "stages/plan.md.tmpl"
+output_file: "03-plan.md"
+inputs:
+  include_repo_map: true
+  prior_stages:
+    - discover
+    - specify
+  cache_kinds:
+    - decision
+cache:
+  enabled: true
+  use_git_sha: true
+  ttl: "24h"
+gate:
+  require_output: true

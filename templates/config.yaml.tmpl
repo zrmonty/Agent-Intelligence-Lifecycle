@@ -1,0 +1,98 @@
+version: "1"
+
+project:
+  name: "{{.ProjectName}}"
+  ignore_dirs:
+    - ".git"
+    - ".ailc"
+    - "node_modules"
+    - "vendor"
+    - "dist"
+    - "build"
+
+default_profile: "{{default "full" .Profile}}"
+default_adapter: "{{default "dry-run" .Adapter}}"
+
+# Default full pipeline (reorder, add, or remove stages freely)
+pipeline:
+  - discover
+  - specify
+  - plan
+  - implement
+  - verify
+  - review
+
+# Named profiles make expanding or contracting the lifecycle a single flag (--profile)
+profiles:
+  full:
+    description: "Full 6-stage Agent Intelligence Lifecycle"
+    stages: [discover, specify, plan, implement, verify, review]
+  standard:
+    description: "Balanced lifecycle without formal spec stage"
+    stages: [discover, plan, implement, verify]
+  quick-fix:
+    description: "Fast contracted lifecycle for small, well-understood fixes"
+    stages: [plan, implement, verify]
+  spec-only:
+    description: "Upfront discovery, specification, and planning without code edits"
+    stages: [discover, specify, plan]
+
+cache:
+  enabled: true
+  dir: ".ailc/cache"
+  default_ttl: "168h" # 7 days
+  watch_globs:
+    - "**/*"
+
+# Interpreted Context Methodology (ICM) second brain
+icm:
+  enabled: {{default "false" .ICMEnabled}}
+  dir: "{{default "brain" .ICMDir}}"
+  auto_sync: true
+  # Optional read-only paths to shared org/platform ICM brains:
+  # upstream_brains:
+  #   - "/path/to/org-coe/icm"
+  upstream_brains: []
+
+# Pluggable Agent CLI adapters. Select with --adapter <name> or change default_adapter.
+adapters:
+  dry-run:
+    type: noop
+    description: "Render prompts and cache context without invoking an external agent CLI"
+
+  copilot:
+    type: exec
+    command: "copilot"
+    prompt_mode: "arg"
+    args:
+      - "-p"
+      - "{{.Prompt}}"
+    timeout: "15m"
+    description: "GitHub Copilot CLI"
+
+  claude:
+    type: exec
+    command: "claude"
+    prompt_mode: "arg"
+    args:
+      - "-p"
+      - "{{.Prompt}}"
+    timeout: "15m"
+    description: "Claude Code CLI"
+
+  codex:
+    type: exec
+    command: "codex"
+    prompt_mode: "arg"
+    args:
+      - "exec"
+      - "{{.Prompt}}"
+    timeout: "15m"
+    description: "OpenAI Codex CLI"
+
+  custom-stdin:
+    type: exec
+    command: "cat"
+    prompt_mode: "stdin"
+    timeout: "10m"
+    description: "Example adapter that receives the rendered prompt on stdin"

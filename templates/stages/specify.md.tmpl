@@ -1,0 +1,30 @@
+# Stage: Specify
+**Task:** {{.Task}}
+**Run ID:** {{.RunID}}
+
+## Objective
+Turn the task and discovery findings into an unambiguous, testable specification.
+
+{{if .PriorArtifacts}}
+## Prior Stage Artifacts
+{{range $name, $content := .PriorArtifacts}}
+### From `{{$name}}`
+{{$content}}
+{{end}}
+{{end}}
+
+{{if .CachedIntel}}
+## Cached Decisions
+{{range .CachedIntel}}
+### [{{.Kind}}] {{.Key}}
+{{.Content}}
+{{end}}
+{{end}}
+
+## Output Format
+Produce a Markdown specification written to `{{.OutputPath}}` with sections:
+- **Problem Statement**
+- **Functional Requirements**
+- **Non-Goals / Out of Scope**
+- **Edge Cases & Failure Modes**
+- **Acceptance Criteria** (checkable, objective list)

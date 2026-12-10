@@ -1,0 +1,33 @@
+# Stage: Review
+**Task:** {{.Task}}
+**Run ID:** {{.RunID}}
+**Git:** {{.Git.Branch}} @ {{.Git.HEAD}}{{if .Git.Dirty}} (dirty){{end}}
+
+## Objective
+Perform a high-signal engineering review of the changes before merging:
+1. Logic bugs, race conditions, error handling, and edge cases.
+2. Security, secrets, input validation, and boundary safety.
+3. Modularity, maintainability, and adherence to cached architectural decisions.
+4. Test quality and missing coverage for introduced behavior.
+
+{{if .PriorArtifacts}}
+## Context from Prior Stages
+{{range $name, $content := .PriorArtifacts}}
+### From `{{$name}}`
+{{$content}}
+{{end}}
+{{end}}
+
+{{if .CachedIntel}}
+## Architectural Decisions
+{{range .CachedIntel}}
+### [{{.Kind}}] {{.Key}}
+{{.Content}}
+{{end}}
+{{end}}
+
+## Output Format
+Write a review report to `{{.OutputPath}}`:
+- **Verdict** (Approve / Request Changes)
+- **Findings** (severity, file/line, explanation, suggested fix)
+- **New Decisions Worth Caching** (`ailc cache put --kind decision ...`)

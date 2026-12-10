@@ -1,0 +1,16 @@
+name: discover
+description: "Map the repository, architecture, conventions, and constraints relevant to the task"
+prompt_template: "stages/discover.md.tmpl"
+output_file: "01-discover.md"
+inputs:
+  include_repo_map: true
+  include_icm_layers: [0, 1, 4]
+  cache_kinds:
+    - decision
+    - research
+cache:
+  enabled: true
+  use_git_sha: true
+  ttl: "24h"
+gate:
+  require_output: true

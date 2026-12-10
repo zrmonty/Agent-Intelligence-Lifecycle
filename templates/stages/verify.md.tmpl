@@ -1,0 +1,20 @@
+# Stage: Verify
+**Task:** {{.Task}}
+**Run ID:** {{.RunID}}
+
+## Objective
+Validate that the implementation builds, passes tests/linters, and satisfies every acceptance criterion from the specification.
+
+{{if .PriorArtifacts}}
+## Specification & Implementation Summary
+{{range $name, $content := .PriorArtifacts}}
+### From `{{$name}}`
+{{$content}}
+{{end}}
+{{end}}
+
+## Output Format
+Write a verification report to `{{.OutputPath}}`:
+- **Commands Run & Results**
+- **Acceptance Criteria Checklist** (pass/fail with evidence)
+- **Remaining Gaps or Follow-ups**

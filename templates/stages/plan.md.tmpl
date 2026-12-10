@@ -1,0 +1,26 @@
+# Stage: Plan
+**Task:** {{.Task}}
+**Run ID:** {{.RunID}}
+
+## Objective
+Create a surgical, maintainable implementation plan grounded in the specification and repository architecture.
+
+{{if .RepoMap}}
+## Repository Map
+{{.RepoMap}}
+{{end}}
+
+{{if .PriorArtifacts}}
+## Prior Stage Artifacts
+{{range $name, $content := .PriorArtifacts}}
+### From `{{$name}}`
+{{$content}}
+{{end}}
+{{end}}
+
+## Output Format
+Produce a Markdown plan written to `{{.OutputPath}}` with sections:
+- **Design Approach**
+- **File-by-File Changes** (create/modify/delete)
+- **Test Strategy** (unit, integration, edge cases)
+- **Rollback / Risk Mitigation**

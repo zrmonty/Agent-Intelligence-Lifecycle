@@ -1,0 +1,16 @@
+name: specify
+description: "Define clear requirements, acceptance criteria, non-goals, and edge cases"
+prompt_template: "stages/specify.md.tmpl"
+output_file: "02-specify.md"
+inputs:
+  include_repo_map: false
+  prior_stages:
+    - discover
+  cache_kinds:
+    - decision
+cache:
+  enabled: true
+  use_git_sha: true
+  ttl: "24h"
+gate:
+  require_output: true

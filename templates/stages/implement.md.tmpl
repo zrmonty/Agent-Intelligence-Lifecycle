@@ -1,0 +1,20 @@
+# Stage: Implement
+**Task:** {{.Task}}
+**Run ID:** {{.RunID}}
+
+## Objective
+Execute the implementation plan with clean, modular, well-tested code. Follow existing repository conventions and avoid unrelated changes.
+
+{{if .PriorArtifacts}}
+## Specification & Plan
+{{range $name, $content := .PriorArtifacts}}
+### From `{{$name}}`
+{{$content}}
+{{end}}
+{{end}}
+
+## Output Format
+After making code changes, write a concise implementation summary to `{{.OutputPath}}`:
+- **Files Changed**
+- **Key Decisions / Deviations from Plan**
+- **Tests Added or Updated**

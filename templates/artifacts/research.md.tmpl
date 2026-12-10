@@ -1,0 +1,12 @@
+# Research: {{.Title}}
+- **Date:** {{now}}
+- **Tags:** {{join .Tags ", "}}
+
+## Question / Scope
+{{default "What was investigated?" .Scope}}
+
+## Findings
+{{default "Key facts, links, and code references." .Findings}}
+
+## Implications for Agents
+{{default "How should future agent runs use this?" .Implications}}

@@ -1,0 +1,18 @@
+name: review
+description: "Review diff for correctness, security, edge cases, and maintainability"
+prompt_template: "stages/review.md.tmpl"
+output_file: "06-review.md"
+inputs:
+  include_repo_map: false
+  prior_stages:
+    - specify
+    - implement
+    - verify
+  cache_kinds:
+    - decision
+cache:
+  enabled: true
+  use_git_sha: true
+  ttl: "12h"
+gate:
+  require_output: true

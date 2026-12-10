@@ -1,0 +1,29 @@
+# Layer 1: Router & Current State
+
+Snapshot of live state: `_working/status.md`.
+Mission, milestones, and completion gates: `ROADMAP.md`.
+
+## Routing Table (which file for which request)
+| If the task is about... | Read |
+|---|---|
+| overall goals, phases, completion gates | `ROADMAP.md` |
+| current state, blockers, recent log, open questions | `_working/status.md`, `_working/log.md`, `_working/open-questions.md` |
+| agreed decisions or known gotchas | `_reference/decisions.md`, `_reference/gotchas.md` |
+| meeting transcripts, raw notes, diagrams/photos | `_reference/transcripts/`, `_reference/media/` |
+
+## Stage Map
+```text
+00-discover  -> map repo, constraints, and gaps
+01-decisions -> record architecture and trade-off decisions
+02-plan      -> design implementation steps and test strategy
+03-build     -> implement and verify
+```
+
+## Where Things Live
+| What | Where |
+|---|---|
+| Project config & AILC pipeline | `.ailc/config.yaml` |
+| Reference specs & decisions | `_reference/` |
+| Transcripts | `_reference/transcripts/` |
+| Diagrams & photos | `_reference/media/` |
+| Live working state | `_working/` |

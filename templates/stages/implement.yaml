@@ -1,0 +1,13 @@
+name: implement
+description: "Implement the planned code and test changes cleanly"
+prompt_template: "stages/implement.md.tmpl"
+output_file: "04-implement.md"
+inputs:
+  include_repo_map: false
+  prior_stages:
+    - specify
+    - plan
+cache:
+  enabled: false
+gate:
+  require_output: true

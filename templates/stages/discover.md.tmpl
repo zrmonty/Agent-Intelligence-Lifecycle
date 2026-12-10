@@ -1,0 +1,33 @@
+# Stage: Discover
+**Task:** {{.Task}}
+**Run ID:** {{.RunID}}
+**Git:** {{.Git.Branch}} @ {{.Git.HEAD}}{{if .Git.Dirty}} (dirty){{end}}
+
+## Objective
+Analyze the repository and existing intelligence to surface everything needed before writing a specification:
+1. Relevant packages, files, entry points, and boundaries.
+2. Existing conventions, patterns, and architectural decisions.
+3. Constraints, risks, dependencies, and unknowns.
+4. Build, lint, and test commands relevant to this change.
+
+## Cached Repository Intelligence
+{{if .RepoMap}}
+{{.RepoMap}}
+{{else}}
+_No repo map cached yet. Run `ailc intel scan` to populate._
+{{end}}
+
+{{if .CachedIntel}}
+## Relevant Cached Decisions & Research
+{{range .CachedIntel}}
+### [{{.Kind}}] {{.Key}}
+{{.Content}}
+{{end}}
+{{end}}
+
+## Output Format
+Produce a concise Markdown discovery brief written to `{{.OutputPath}}` with sections:
+- **Relevant Architecture & Files**
+- **Conventions & Constraints**
+- **Open Questions / Risks**
+- **Validation Commands**

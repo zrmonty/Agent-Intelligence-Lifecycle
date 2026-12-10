@@ -1,0 +1,40 @@
+# Layer 0: How to Use This Brain (read first, every session)
+
+This directory is the project's **ICM (Interpreted Context Methodology) second brain** for **{{.ProjectName}}**: plain Markdown, numbered stage folders, a `CONTEXT.md` contract in each, and layered context so an agent loads only what the task needs.
+
+## Layers (load in order, stop when you have enough)
+| Layer | File | When |
+|---|---|---|
+| 0 | `CLAUDE.md` (this file) | Always |
+| 1 | `CONTEXT.md` | Always: routing table, stage map, where things live |
+| 1 | `ROADMAP.md` | Mission, milestones, outcomes, and completion gates |
+| 2 | `<stage>/CONTEXT.md` | Only the stage the task belongs to: purpose, inputs, process, outputs, gates |
+| 3 | `_reference/*` | Only when pointed to: specs, `decisions.md`, `gotchas.md`, `transcripts/`, `media/` |
+| 4 | `_working/*` | Live state: `status.md` (read), `log.md` (append), `open-questions.md` |
+
+## The Project in One Paragraph
+<!-- Replace with a crisp 2-4 sentence summary of {{.ProjectName}}, its architecture, and boundaries. -->
+**{{.ProjectName}}** — _add summary here_.
+
+## Evidence Tags
+- `[V]` verified against live repo, runtime, or primary source file
+- `[A]` read from a digest or second-brain note, not independently re-verified live
+- `[?]` unknown / unverified — check before acting
+
+Never upgrade a tag without verifying. Use explicit dates (`YYYY-MM-DD`).
+
+## Rules That Never Bend
+1. **No secrets or sensitive data** in logs, commits, cache entries, or docs.
+2. **Report faithfully**: distinguish designed/planned vs. implemented vs. verified end-to-end.
+3. **Ask before destructive or external mutations** (prod deploys, external API writes, force pushes).
+
+## Update Protocol (end of every session)
+1. Update `_working/status.md` (current state, blockers, next action).
+2. Append a dated line to `_working/log.md`.
+3. Update `_working/open-questions.md` when questions open or close.
+4. Record agreed architectural choices in `_reference/decisions.md`.
+5. Run `ailc icm sync` (or let `ailc run` auto-sync) to refresh the intelligence cache.
+
+## Upstream Brains (Cross-Project References)
+<!-- Add paths to shared org/platform ICM brains here and in .ailc/config.yaml under icm.upstream_brains -->
+- _None configured yet._

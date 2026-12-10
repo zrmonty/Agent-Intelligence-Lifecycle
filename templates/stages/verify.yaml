@@ -1,0 +1,15 @@
+name: verify
+description: "Run builds, linters, and tests, and verify all acceptance criteria"
+prompt_template: "stages/verify.md.tmpl"
+output_file: "05-verify.md"
+inputs:
+  include_repo_map: false
+  prior_stages:
+    - specify
+    - implement
+cache:
+  enabled: true
+  use_git_sha: true
+  ttl: "12h"
+gate:
+  require_output: true
